@@ -82,11 +82,11 @@
     var stat = function (s) { return '<span class="st st-' + esc(String(s).toLowerCase().replace(/\W+/g, '')) + '">' + esc(s) + '</span>'; };
     var drawSrv = function () {
       lg.hidden = true; otpF.hidden = true; box.hidden = false;
-      $('[data-me-hi]', box).textContent = srv.name ? 'Hello, ' + srv.name + '!' : 'Hello!';
+      var BNm = document.documentElement.getAttribute('data-lang') !== 'en', bd = function (x) { return BNm ? String(x).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(x); }; $('[data-me-hi]', box).textContent = BNm ? (srv.name ? 'আসসালামু আলাইকুম, ' + srv.name + '!' : 'আসসালামু আলাইকুম!') : (srv.name ? 'Hello, ' + srv.name + '!' : 'Hello!'); var lh = $('.nk-login-c h1'); if (lh) lh.innerHTML = BNm ? 'আমার অ্যাকাউন্ট' : 'My account';
       $('[data-me-ph]', box).textContent = srv.phone;
       $('[data-me-prof]', box).hidden = false; $('[data-me-addr]', box).hidden = false;
       var pf = $('[data-prof-f]', box).elements; pf['name'].value = srv.name || ''; pf['email'].value = srv.email || '';
-      $('[data-me-o]', box).innerHTML = srv.orders.length ? srv.orders.map(function (o) { return '<a href="' + esc(o.url) + '"><img src="' + esc(o.img) + '" alt="" width="44" height="55" loading="lazy"><b>' + esc(o.code) + '</b><small>' + esc(o.date) + ' · ' + o.n + ' item' + (o.n > 1 ? 's' : '') + ' · ' + money(o.total) + '</small>' + stat(o.status) + '</a>'; }).join('') : '<p class="muted">No orders yet. Your orders will show here.</p>';
+      $('[data-me-o]', box).innerHTML = srv.orders.length ? srv.orders.map(function (o) { return '<a href="' + esc(o.url) + '"><img src="' + esc(o.img) + '" alt="" width="44" height="55" loading="lazy"><b>' + esc(o.code) + '</b><small>' + bd(o.date) + ' · ' + (BNm ? bd(o.n) + ' পিস' : o.n + ' item' + (o.n > 1 ? 's' : '')) + ' · ' + money(o.total) + '</small>' + stat(BNm ? ({Received:'অর্ডার এসেছে',Confirmed:'কনফার্ম',Shipped:'পাঠানো হয়েছে','On the way':'পথে আছে',Delivered:'ডেলিভারি হয়েছে',Cancelled:'বাতিল',Returned:'ফেরত'}[o.status] || o.status) : o.status) + '</a>'; }).join('') : '<p class="muted">No orders yet. Your orders will show here.</p>';
       $('[data-addr-l]', box).innerHTML = srv.addr.length ? srv.addr.map(function (x) { return '<div><b>' + esc(x.label) + '</b><span>' + esc(x.name ? x.name + ', ' : '') + esc(x.address) + ' (' + (x.area === 'out' ? 'Outside Dhaka' : 'Inside Dhaka') + ')</span><button type="button" data-addr-del="' + x.id + '">Remove</button></div>'; }).join('') : '<p class="muted">No saved address yet.</p>';
       save('ll_me', { name: srv.name || me.name, phone: srv.phone, address: (srv.addr[0] || {}).address || me.address, area: (srv.addr[0] || {}).area || me.area });
     };
@@ -522,7 +522,7 @@
       if (pay !== 'cod' && pay !== 'online' && f.trx.value.replace(/\W/g, '').length < 6) bad.push(f.trx);
       if (bad.length) { bad.forEach(function (x) { x.classList.add('bad'); }); bad[0].focus(); er.textContent = 'Please fill in your name, a valid 11 digit mobile number and your full address' + (pay !== 'cod' && pay !== 'online' ? ', and the Transaction ID.' : '.'); if (!document.documentElement.classList.contains('eo')) er.textContent += ' (নাম, ১১ ডিজিটের মোবাইল নম্বর আর পুরো ঠিকানা দিন)'; er.hidden = false; return; }
       if (!data || !data.c.length) return;
-      var body = { coupon: cpOk ? cpOk.code : '', name: f.name.value, phone: phone, address: f.address.value, area: (co.querySelector('[name=area]:checked') || {}).value, note: f.note.value, website: f.website.value, items: data.c, payment: pay, trx: f.trx ? f.trx.value : '', event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
+      var body = { coupon: cpOk ? cpOk.code : '', name: f.name.value, phone: phone, address: f.address.value, area: (co.querySelector('[name=area]:checked') || {}).value, note: f.note.value, website: f.website.value, save_me: f.save_me && f.save_me.checked ? 1 : 0, items: data.c, payment: pay, trx: f.trx ? f.trx.value : '', event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
       save('ll_me', { name: body.name, phone: phone, address: body.address, area: body.area });
       btn.disabled = true; btn.textContent = 'Placing your order...';
       if (LL.demo) { // GitHub Pages preview: no server, so show a sample confirmation
@@ -654,3 +654,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-inst
 if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;});return;}
 var h=document.querySelector('[data-inst-help]');if(h){h.hidden=!h.hidden;}});
 window.addEventListener('appinstalled',function(){document.querySelectorAll('[data-install]').forEach(function(a){a.querySelector('span').lastChild.textContent=' ✓';});});})();
+/* phone: header gets compact on scroll (search bar hides), centre Search tab opens it (owner Dec 9) */
+(function(){var h=document.querySelector('.hdr'),b=document.body;if(!h)return;var mq=matchMedia('(max-width:860px)'),c=false,ly=scrollY;
+function hh(){document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
+function set(v){if(v===c)return;c=v;b.classList.toggle('hdr-c',v);setTimeout(hh,260)}
+addEventListener('scroll',function(){if(!mq.matches){set(false);return}var y=scrollY;if(b.classList.contains('srch-on')&&Math.abs(y-ly)>60){b.classList.remove('srch-on');ly=y}if(y>90)set(true);else if(y<30)set(false)},{passive:true});
+document.querySelectorAll('[data-srch-open]').forEach(function(a){a.addEventListener('click',function(e){var i=h.querySelector('.search input');if(!i||!mq.matches)return;e.preventDefault();b.classList.add('srch-on');ly=scrollY;setTimeout(function(){i.focus()},30)})});
+})();
