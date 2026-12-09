@@ -2956,3 +2956,16 @@ html[data-lang] h1,html[data-lang] h2,html[data-lang] h3,html[data-lang] .ox-hea
  .ox-hb-badge{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.ox-hb-img img{transition:opacity .3s!important;transform:none!important}}
+/* categories (menu) page footer: one clean centred block, clear of the bottom bar */
+.ftr-min{background:#fff!important;border-top:1px solid #eee!important;padding:18px 0 calc(96px + env(safe-area-inset-bottom))!important;margin-top:8px}
+.ftr-min .ftr-b{gap:12px!important}
+.ftr-min .credit{margin:0 auto}
+.nk-cats-pg{padding-bottom:16px!important}
+/* phone menu drawer: only the 5 departments, rounded like the rest of the site */
+.drawer .dr-disc,.drawer .dr-disc~h3,.drawer h3:has(+.dr-disc),.drawer .nk-k2{display:none!important}
+.drawer .nk-dept,.drawer .dr-depts a{border-radius:14px!important;overflow:hidden}
+.drawer .dr-depts{display:grid;gap:10px}
+.ftr-min{padding-top:10px!important}.ftr-min .ftr-b{padding-top:8px!important}
+.drawer-h{position:relative;justify-content:center!important}
+.drawer-h .brand{margin:0 auto!important}
+.drawer-h>button,.drawer-h .icon-btn{position:absolute!important;right:12px;top:50%;transform:translateY(-50%)}
