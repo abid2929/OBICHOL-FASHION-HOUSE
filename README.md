@@ -10,26 +10,23 @@
 > **View-only demo.** This repository holds a static preview of the storefront only. The real site, its admin panel and its code are not published here.
 
 ## Highlights
-- Opens in **full Bangla**, with a one-tap English switch
-- Products on the **first screen** on phone and PC
-- Boys, girls, men's, ladies and baby wear in lots; mix sizes and colours in one lot
+- Opens in **full Bangla**, with a one-tap English switch ([English demo](https://abid2929.github.io/OBICHOL-FASHION-HOUSE/en/))
+- Clean white design in one orange accent; Hind Siliguri Bangla type
+- Menu by department: boys, girls, men's, ladies, kids & baby, with hover sections on PC
+- Search works in Bangla and English (ফ্রক or frock)
 - Delivery charge card and a district finder for all 64 districts
 - Every order goes to a Bangla admin panel, with an Android admin app
+- Checked on phone, tablet, laptop and large screens
 - Garment-only photos, no people
 
-## How it works
-Scroll and the phone changes with each of the 4 steps.
-
-<img src="media/1-how-it-works.jpg" alt="How it works in 4 steps with a phone mockup" width="100%">
+## Shop by department
+<img src="media/1-categories.jpg" alt="Department cards" width="100%">
 
 ## Delivery charge
 <img src="media/2-delivery-charge.jpg" alt="Delivery charge inside and outside Dhaka" width="100%">
 
-## Order from your phone
-<img src="media/3-order-from-phone.jpg" alt="Order from your phone band" width="100%">
-
 ## On the phone
-<img src="media/4-phone.jpg" alt="Phone screens" width="100%">
+<img src="media/3-phone.jpg" alt="Phone screens: home, product, app download" width="100%">
 
 ---
-<p align="center">Designed &amp; developed by <b>Abid Islam</b> · v1.2.1 · December 2026</p>
+<p align="center">Designed &amp; developed by <b>Abid Islam</b> · v1.2.6 · December 2026</p>
