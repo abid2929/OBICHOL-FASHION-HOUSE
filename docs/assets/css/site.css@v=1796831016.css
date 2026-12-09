@@ -2604,7 +2604,7 @@ body{border-top:5px solid var(--brand)}
 /* v1.2.2 owner: brighter orange */
 :root{--brand:#f2600f;--brand-d:#c94a08;--brand-l:#fff3ea}
 
-/* v1.2.2 Boostnix orange + premium hero + full category cards */
+/* v1.2.2 bright orange + premium hero + full category cards */
 :root{--brand:#f2551f;--brand-d:#d8400f;--brand-l:#fff2ea;--og:linear-gradient(135deg,#ff8a3d,#f04e23)}
 body{border-top-color:#f04e23!important}
 .ox-cta-pill,.ox-app-btn:first-child,.ph-btn:not(.dk),.ph-chips span.on{background:var(--og)!important;border-color:transparent!important}
