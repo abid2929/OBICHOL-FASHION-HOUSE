@@ -3294,3 +3294,7 @@ html .ox-head .ox-more:hover{background:none!important;color:#b8360a!important;t
 .dsub-g b{font:600 14px/1.3 'BnDigits','Hind Siliguri','Outfit',sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dsub-all{display:flex;align-items:center;justify-content:center;gap:4px;margin:20px 0 10px;height:48px;border-radius:99px;background:#f2551f;color:#fff!important;font:600 15px/1 'BnDigits','Hind Siliguri','Outfit',sans-serif;text-decoration:none}
 .dsub-off{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:99px;border:1px solid #f1e3da;color:#e0480f!important;font:600 14.5px/1 'BnDigits','Hind Siliguri','Outfit',sans-serif;text-decoration:none}
+/* v1.2.17 iPhone/iPad: inputs at 16px so Safari never zooms in when typing */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
+/* v1.2.17 checkout: optional shop name */
+.co input[name=shop]{width:100%}

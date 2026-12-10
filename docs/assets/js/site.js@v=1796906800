@@ -555,7 +555,7 @@
       if (pay !== 'cod' && pay !== 'online' && f.trx.value.replace(/\W/g, '').length < 6) bad.push(f.trx);
       if (bad.length) { bad.forEach(function (x) { x.classList.add('bad'); }); bad[0].focus(); er.textContent = 'Please fill in your name, a valid 11 digit mobile number and your full address' + (pay !== 'cod' && pay !== 'online' ? ', and the Transaction ID.' : '.'); if (!document.documentElement.classList.contains('eo')) er.textContent += ' (নাম, ১১ ডিজিটের মোবাইল নম্বর আর পুরো ঠিকানা দিন)'; er.hidden = false; return; }
       if (!data || !data.c.length) return;
-      var body = { coupon: cpOk ? cpOk.code : '', name: f.name.value, phone: phone, address: f.address.value, area: (co.querySelector('[name=area]:checked') || {}).value, note: f.note.value, district: f.district ? f.district.value : '', transport: (co.querySelector('[name=transport]:checked') || {}).value || '', website: f.website.value, save_me: f.save_me && f.save_me.checked ? 1 : 0, items: data.c, payment: pay, trx: f.trx ? f.trx.value : '', event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
+      var body = { coupon: cpOk ? cpOk.code : '', name: f.name.value, shop: f.shop ? f.shop.value : '', phone: phone, address: f.address.value, area: (co.querySelector('[name=area]:checked') || {}).value, note: f.note.value, district: f.district ? f.district.value : '', transport: (co.querySelector('[name=transport]:checked') || {}).value || '', website: f.website.value, save_me: f.save_me && f.save_me.checked ? 1 : 0, items: data.c, payment: pay, trx: f.trx ? f.trx.value : '', event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
       save('ll_me', { name: body.name, phone: phone, address: body.address, area: body.area });
       btn.disabled = true; btn.textContent = 'Placing your order...';
       if (LL.demo) { // GitHub Pages preview: no server, so show a sample confirmation
@@ -683,7 +683,10 @@ document.querySelectorAll('.chips a.on,.lxl-chips a.on').forEach(function (a) { 
 })();
 /* customer app: install (PWA) or show the 2-step help */
 (function(){var ev=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;});
+var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(IOS)document.querySelectorAll('[data-apk]').forEach(function(a){a.removeAttribute('download');a.removeAttribute('data-apk');a.setAttribute('href','#');a.setAttribute('data-install','');var sm=a.querySelector('small');if(sm)sm.textContent=document.documentElement.lang==='bn'?'আইফোনের জন্য':'For iPhone';});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-install]');if(!b)return;e.preventDefault();
+if(IOS){var hi=document.querySelector('[data-inst-ios]');if(hi)hi.hidden=!hi.hidden;return;}
 if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;});return;}
 var h=document.querySelector('[data-inst-help]');if(h){h.hidden=!h.hidden;}});
 window.addEventListener('appinstalled',function(){document.querySelectorAll('[data-install]').forEach(function(a){a.querySelector('span').lastChild.textContent=' ✓';});});})();
