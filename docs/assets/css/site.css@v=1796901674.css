@@ -3243,3 +3243,17 @@ html .ox-head .ox-more:hover{background:none!important;color:#b8360a!important;t
  .ox-qc-new span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff8a3d;margin:0 5px 1px 0;vertical-align:middle}
 }
 @media (max-width:380px){.ox-qc-r span{font-size:12.5px!important}}
+/* v1.2.15 owner: PC dept dropdown = photo tiles; only ONE menu open at a time */
+.ox-nav .nk-more-m.ox-mm{display:none!important;position:absolute;top:calc(100% + 6px);left:0!important;right:auto!important;z-index:90;padding:14px;gap:12px;background:#fff;border:1px solid #eee;border-radius:16px;box-shadow:0 22px 48px -20px rgba(0,0,0,.3);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:150px}
+.ox-nav .nk-more-m.ox-mm::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.ox-nav .nk-more:hover .ox-mm{display:grid!important}
+.ox-nav:hover .nk-more:not(:hover) .ox-mm{display:none!important}
+.ox-nav .ox-mm a{display:flex!important;flex-direction:column;gap:8px;height:auto!important;padding:0!important;background:none!important;overflow:visible!important;text-decoration:none;color:#222}
+.ox-nav .ox-mm i{display:block;width:150px;height:185px;border-radius:12px;overflow:hidden;background:#f4efea}
+.ox-nav .ox-mm img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ox-nav .ox-mm a:hover img{transform:scale(1.05)}
+.ox-nav .ox-mm b{position:static!important;padding:0 2px!important;background:none!important;color:#222!important;text-align:left!important;font:600 14.5px/1.3 'BnDigits','Hind Siliguri','Outfit',sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+.ox-nav .ox-mm a:hover b{color:#e0480f!important}
+.ox-nav .ox-mm a.ox-mm-all i{position:relative}
+.ox-nav .ox-mm a.ox-mm-all i::after{content:"";position:absolute;inset:0;background:rgba(20,10,5,.45)}
+.ox-nav .ox-mm a.ox-mm-all b{color:#e0480f!important}
