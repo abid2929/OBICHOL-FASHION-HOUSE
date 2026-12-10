@@ -3059,7 +3059,7 @@ html[data-lang] h1,html[data-lang] h2,html[data-lang] h3,html[data-lang] .ox-hea
 .nk-orders a .st{white-space:nowrap}
 .co-save{flex-direction:row!important}.co-save span{flex:1}
 @media(min-width:761px) and (max-width:960px){
- .ox-dx{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none;margin:0 -24px;padding:4px 24px 16px}
+ .ox-dx{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:4px 16px 16px}
  .ox-dx::-webkit-scrollbar{display:none}
  .ox-dx-c{flex:0 0 31%;scroll-snap-align:start}
  .ox-dx-rg{font-size:12px;padding:6px 10px}.ox-dx-go{width:34px;height:34px}
@@ -3071,3 +3071,19 @@ html[data-lang] h1,html[data-lang] h2,html[data-lang] h3,html[data-lang] .ox-hea
 .ox-dx{padding-top:10px!important}
 .ox-dx-c:active{transform:scale(.98)}
 @media(hover:none){.cat:hover,.spot-c:hover,.pbn-p a:hover,.ox-coll:hover,.ox-dept:hover,.nk-strip a.ct:hover img,.nk-sub a:hover img{transform:none!important}}
+/* checkout: outside Dhaka by transport (owner, Dec 10) */
+.co-fr{font-style:normal;color:#1d8a4e;font-weight:600}
+.co-out{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;margin-top:4px;padding:16px;border-radius:16px;background:#fff8f4;border:1.5px solid #f6d8c8}
+.co-out[hidden]{display:none}
+.co-out label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.co-out select{height:46px;border-radius:12px;border:1.5px solid #ead9cf;padding:0 12px;font:inherit;font-weight:500;background:#fff;max-width:100%}
+.co-out select.bad{border-color:#d93025}
+.co-tr>span{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.co-tr>div{display:flex;flex-wrap:wrap;gap:8px}
+.co-tr label{flex-direction:row!important;align-items:center;gap:0!important;cursor:pointer}
+.co-tr input{position:absolute;opacity:0;pointer-events:none}
+.co-tr b{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:99px;border:1.5px solid #ead9cf;background:#fff;font-weight:600;font-size:14px;transition:.2s}
+.co-tr input:checked+b{background:#f2551f;border-color:#f2551f;color:#fff;box-shadow:0 8px 16px -10px rgba(242,85,31,.9)}
+.co-tr input:focus-visible+b{outline:2px solid #f2551f;outline-offset:2px}
+.co-pn{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:12px;background:#fff;border:1px dashed #f2a07a;font-size:13.5px;line-height:1.55;color:#5a4336}
+.co-pn svg{flex:none;color:#f2551f;margin-top:2px}.co-pn b{color:#2a1d16}.co-adv{display:block;margin-top:4px;color:#9a3a0a;font-weight:600}

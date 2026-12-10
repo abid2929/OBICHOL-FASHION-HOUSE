@@ -466,10 +466,10 @@
       if (!data) return;
       var sub = 0; data.c.forEach(function (it) { sub += data.m[it.id].price * it.qty; });
       var area = (co.querySelector('[name=area]:checked') || {}).value;
-      var free = +co.getAttribute('data-free'), del = free > 0 && sub >= free ? 0 : +co.getAttribute(area === 'out' ? 'data-out' : 'data-in');
+      var free = +co.getAttribute('data-free'), del = area === 'out' ? 0 : (free > 0 && sub >= free ? 0 : +co.getAttribute('data-in')); var BNc = document.documentElement.getAttribute('data-lang') !== 'en'; var ob = $('[data-co-out]', co); if (ob) ob.hidden = area !== 'out';
       var dc = (cpOk && cpOk.sub === sub) ? cpOk.off : 0; if (cpOk && cpOk.sub !== sub) { cpCheck(cpOk.code, true); }
       var dr = $('[data-disc-row]'); if (dr) { dr.hidden = !dc; if (dc) { $('[data-disc]').textContent = '−' + money(dc); $('[data-disc-code]').textContent = cpOk.code; } }
-      var cs = $('#coSum') || document; $('[data-sub]', cs).textContent = money(sub); $('[data-del]', cs).textContent = del ? money(del) : 'Free'; $('[data-total]').textContent = money(sub - dc + del);
+      var cs = $('#coSum') || document; $('[data-sub]', cs).textContent = money(sub); $('[data-del]', cs).textContent = area === 'out' ? (BNc ? 'পরিবহনে দেবেন' : 'Pay transport') : (del ? money(del) : (BNc ? 'ফ্রি' : 'Free')); $('[data-total]').textContent = money(sub - dc + del);
     };
     var cpOk = null, cpMsg = $('#cpMsg');
     var curSub = function () { var t = 0; if (data) data.c.forEach(function (it) { t += data.m[it.id].price * it.qty; }); return t; };
@@ -518,11 +518,12 @@
       if (!f.name.value.trim()) bad.push(f.name);
       if (!/^01[3-9]\d{8}$/.test(phone)) bad.push(f.phone);
       if (f.address.value.trim().length < 8) bad.push(f.address);
+      if ((co.querySelector('[name=area]:checked') || {}).value === 'out' && f.district && !f.district.value) bad.push(f.district);
       var pay = (co.querySelector('[name=payment]:checked') || {}).value || 'cod';
       if (pay !== 'cod' && pay !== 'online' && f.trx.value.replace(/\W/g, '').length < 6) bad.push(f.trx);
       if (bad.length) { bad.forEach(function (x) { x.classList.add('bad'); }); bad[0].focus(); er.textContent = 'Please fill in your name, a valid 11 digit mobile number and your full address' + (pay !== 'cod' && pay !== 'online' ? ', and the Transaction ID.' : '.'); if (!document.documentElement.classList.contains('eo')) er.textContent += ' (নাম, ১১ ডিজিটের মোবাইল নম্বর আর পুরো ঠিকানা দিন)'; er.hidden = false; return; }
       if (!data || !data.c.length) return;
-      var body = { coupon: cpOk ? cpOk.code : '', name: f.name.value, phone: phone, address: f.address.value, area: (co.querySelector('[name=area]:checked') || {}).value, note: f.note.value, website: f.website.value, save_me: f.save_me && f.save_me.checked ? 1 : 0, items: data.c, payment: pay, trx: f.trx ? f.trx.value : '', event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
+      var body = { coupon: cpOk ? cpOk.code : '', name: f.name.value, phone: phone, address: f.address.value, area: (co.querySelector('[name=area]:checked') || {}).value, note: f.note.value, district: f.district ? f.district.value : '', transport: (co.querySelector('[name=transport]:checked') || {}).value || '', website: f.website.value, save_me: f.save_me && f.save_me.checked ? 1 : 0, items: data.c, payment: pay, trx: f.trx ? f.trx.value : '', event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
       save('ll_me', { name: body.name, phone: phone, address: body.address, area: body.area });
       btn.disabled = true; btn.textContent = 'Placing your order...';
       if (LL.demo) { // GitHub Pages preview: no server, so show a sample confirmation
