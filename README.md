@@ -31,4 +31,4 @@
 <img src="media/3-phone.jpg" alt="Phone screens: home, product, app download" width="100%">
 
 ---
-<p align="center">Designed &amp; developed by <b>Abid Islam</b> · v1.2.11 · December 2026</p>
+<p align="center">Designed &amp; developed by <b>Abid Islam</b> · v1.2.12 · December 2026</p>

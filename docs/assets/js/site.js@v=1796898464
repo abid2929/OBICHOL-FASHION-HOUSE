@@ -27,6 +27,7 @@
     var T = window.OFHT || {}; items = items || []; value = Math.round((+value || 0) * 100) / 100;
     eid = eid || (fb + '.' + Date.now() + '.' + Math.random().toString(36).slice(2, 8));
     var ids = items.map(function (i) { return String(i.item_id); });
+    if (fb === 'AddToCart') ev('cart', ids[0]); else if (fb === 'InitiateCheckout') ev('checkout', '');
     try { var ec = { currency: 'BDT', value: value, items: items }; for (var k in (extra || {})) ec[k] = extra[k]; window.dataLayer = window.dataLayer || []; dataLayer.push({ ecommerce: null }); dataLayer.push({ event: ga, event_id: eid, fb_event: fb, ecommerce: ec }); } catch (e) {}
     if (!T.own) {
       try { if (window.fbq) fbq('track', fb, ids.length ? { content_ids: ids, content_type: 'product', value: value, currency: 'BDT', num_items: ids.length } : { value: value, currency: 'BDT' }, { eventID: eid }); } catch (e) {}
@@ -37,6 +38,14 @@
   }
   function itm(id, name, price, qty, v) { var o = { item_id: String(id), quantity: +qty || 1 }; if (name) o.item_name = name; if (price) o.price = +price; if (v) o.item_variant = v; return o; }
   window.OFHtrk = trk;
+  function ev(k, l) { try { var bd = JSON.stringify({ k: k, l: String(l || '').slice(0, 60) }); if (navigator.sendBeacon) navigator.sendBeacon(B + 'api/ev', new Blob([bd], { type: 'application/json' })); else fetch(B + 'api/ev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: bd, keepalive: true }); } catch (e) {} }
+  var lastC = '', lastT = 0;
+  document.addEventListener('click', function (e) {   // which buttons and links people press most (only the label, nothing personal)
+    var el = e.target.closest && e.target.closest('a,button,[role=button],summary'); if (!el || el.closest('form [type=password]')) return;
+    var l = el.getAttribute('data-trk') || el.getAttribute('aria-label') || (el.innerText || '').replace(/\s+/g, ' ').trim();
+    if (!l && el.tagName === 'A') l = (el.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, '');
+    l = l.slice(0, 50); if (!l) return; var now = Date.now(); if (l === lastC && now - lastT < 1500) return; lastC = l; lastT = now; ev('click', l);
+  }, true);
   if (window.LLP) trk('ViewContent', 'view_item', [itm(LLP.id, LLP.name, LLP.price, 1)], LLP.price);
   (function () { var q = /\/search/.test(location.pathname) && new URLSearchParams(location.search).get('q'); if (q) trk('Search', 'search', [], 0, null, { search_term: q.slice(0, 80) }); })();
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me"],a[href^="tel:"]'); if (a) trk('Contact', /^tel:/.test(a.getAttribute('href')) ? 'call_click' : 'whatsapp_click', [], 0); }, true);
