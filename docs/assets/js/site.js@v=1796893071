@@ -44,7 +44,13 @@
   function fetchProducts(ids) {
     if (!ids.length) return Promise.resolve([]);
     if (LL.demo) return fetch(B + 'api/products.json').then(function (r) { return r.json(); }).then(function (all) { return all.filter(function (p) { return ids.indexOf(p.id) > -1; }); });
-    return fetch(B + 'api/products?ids=' + ids.join(','), { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); });
+    return fetch(B + 'api/products?ids=' + ids.join(','), { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(tierPrice);
+  }
+  /* 1.2.9 quantity price: more pieces of one product (all sizes together) = lower price per piece */
+  function tierPrice(ps) {
+    var c = cart(), n = {}; c.forEach(function (i) { n[i.id] = (n[i.id] || 0) + i.qty; });
+    (ps || []).forEach(function (p) { p.base = p.price; (p.tiers || []).forEach(function (t) { if ((n[p.id] || 0) >= t[0] && t[1] < p.price) p.price = t[1]; }); });
+    return ps;
   }
 
   /* ---------- bag drawer (right side, like the reference store) ---------- */
@@ -662,3 +668,36 @@ function set(v){if(v===c)return;c=v;b.classList.toggle('hdr-c',v);setTimeout(hh,
 addEventListener('scroll',function(){if(!mq.matches){set(false);return}var y=scrollY;if(b.classList.contains('srch-on')&&Math.abs(y-ly)>60){b.classList.remove('srch-on');ly=y}if(y>90)set(true);else if(y<30)set(false)},{passive:true});
 document.querySelectorAll('[data-srch-open]').forEach(function(a){a.addEventListener('click',function(e){var i=h.querySelector('.search input');if(!i||!mq.matches)return;e.preventDefault();b.classList.add('srch-on');ly=scrollY;setTimeout(function(){i.focus()},30)})});
 })();
+/* 1.2.9 product page: quantity price highlight, share, video */
+(function(){
+var T=document.querySelector('.pv-tier'),q=document.getElementById('qty');
+if(T&&q){var L=JSON.parse(T.getAttribute('data-tiers')||'[]'),box=T.querySelectorAll('[data-q]');
+ var f=function(){var n=parseInt(q.value,10)||0,k=0;L.forEach(function(t,i){if(n>=t[0])k=i});[].forEach.call(box,function(b,i){b.classList.toggle('on',i===k)})};
+ ['input','change'].forEach(function(e){q.addEventListener(e,f)});document.addEventListener('click',function(e){if(e.target.closest('[data-q]')&&e.target.closest('.qty'))setTimeout(f,0);if(e.target.closest('.qty'))setTimeout(f,0)});
+ [].forEach.call(box,function(b){b.addEventListener('click',function(){q.value=b.getAttribute('data-q');q.dispatchEvent(new Event('input',{bubbles:true}));f()})});f()}
+var c=document.querySelector('.pv-cp');
+if(c)c.addEventListener('click',function(){var u=c.getAttribute('data-copy'),s=c.querySelector('span'),ok=function(){var o=s.textContent;s.textContent=document.documentElement.lang==='bn'?'কপি হয়েছে ✓':'Copied ✓';c.classList.add('ok');setTimeout(function(){s.textContent=o;c.classList.remove('ok')},1800)};
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:c.getAttribute('data-share-t'),url:u}).catch(function(){});return}
+ if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('',u)});else prompt('',u)});
+var V=document.querySelector('.pv-vid');
+if(V){var vth=document.querySelector('.pv-vth'),vv=V.querySelector('video'),show=function(on){V.classList.toggle('on',on);if(vth)vth.classList.toggle('on',on);if(vv){on?vv.play().catch(function(){}):vv.pause()}};
+ document.addEventListener('click',function(e){var t=e.target.closest('.g-thumbs button');if(!t)return;if(t===vth){e.preventDefault();e.stopImmediatePropagation();[].forEach.call(document.querySelectorAll('.g-thumbs button'),function(x){x.classList.toggle('on',x===vth)});show(true)}else show(false)},true);
+ var sb=V.querySelector('.pv-snd');if(sb&&vv)sb.addEventListener('click',function(e){e.stopPropagation();vv.muted=!vv.muted;vv.controls=true;sb.hidden=true;vv.play().catch(function(){})});
+ var bg=V.querySelector('.pv-big');if(bg)bg.addEventListener('click',function(e){e.stopPropagation();var f=document.createElement('iframe');f.src=V.getAttribute('data-video');f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;V.innerHTML='';V.appendChild(f)});
+ V.addEventListener('click',function(e){e.stopPropagation()});
+ var x0=null;V.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});V.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40){var t=document.querySelectorAll('.g-thumbs button');var n=d<0?t[1]:t[t.length-1];if(n&&n!==vth)n.click()}})}
+})();
+/* 1.2.9 home: lot alert sign-up */
+(function(){var F=document.querySelector('[data-lotsub]');if(!F)return;
+F.addEventListener('submit',function(e){e.preventDefault();var ph=F.querySelector('input[name=phone]').value.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace(/\D/g,'').replace(/^88/,''),m=F.querySelector('.ox-ls-m'),d=[].map.call(F.querySelectorAll('input[name=d]:checked'),function(x){return x.value});
+ var bn=document.documentElement.lang==='bn';if(!/^01[3-9]\d{8}$/.test(ph)){m.textContent=bn?'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।':'Please give a valid 11 digit mobile number.';m.className='ox-ls-m er';return}
+ var b=F.querySelector('button');b.disabled=true;fetch(F.getAttribute('action'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({phone:ph,depts:d})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;
+ if(j.ok){F.classList.add('done');m.textContent=bn?'ধন্যবাদ! নতুন লট এলেই আপনাকে জানাবো।':'Thank you! We will message you when new lots arrive.';m.className='ox-ls-m ok'}else{m.textContent=j.error||'Error';m.className='ox-ls-m er'}}).catch(function(){b.disabled=false})})})();
+
+/* 1.2.9 checkout left half-way: save name + number + bag so the shop can call (Admin > অসম্পূর্ণ অর্ডার) */
+(function(){var co=document.getElementById('coForm');if(!co||!window.fetch)return;var B=(window.LL&&LL.base)||'/',sent='',t;
+function go(){var ph=(co.elements.phone.value||'').replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace(/\D/g,'').replace(/^88/,'');if(!/^01[3-9]\d{8}$/.test(ph))return;
+ var c=[];try{c=JSON.parse(localStorage.getItem('ll_cart')||'[]')}catch(e){}if(!c.length)return;var k=ph+JSON.stringify(c);if(k===sent)return;sent=k;
+ var b=JSON.stringify({phone:ph,name:(co.elements.name&&co.elements.name.value||'').slice(0,80),items:c.slice(0,40)});
+ if(navigator.sendBeacon)navigator.sendBeacon(B+'api/cart_draft',new Blob([b],{type:'application/json'}));else fetch(B+'api/cart_draft',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}
+co.addEventListener('input',function(e){if(e.target.name==='phone'||e.target.name==='name'){clearTimeout(t);t=setTimeout(go,1500)}});addEventListener('pagehide',go)})();

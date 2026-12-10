@@ -16,6 +16,8 @@
 - Search works in Bangla and English (ফ্রক or frock)
 - Delivery charge card and a district finder for all 64 districts
 - Every order goes to a Bangla admin panel, with an Android admin app
+- Quantity prices (more pieces, lower price), WhatsApp share, product video first (photo when there is no video)
+- Stock per size, printable catalogue and invoice, new-lot alerts, due ledger, unfinished-order list, daily auto backup
 - Checked on phone, tablet, laptop and large screens
 - Garment-only photos, no people
 
@@ -29,4 +31,4 @@
 <img src="media/3-phone.jpg" alt="Phone screens: home, product, app download" width="100%">
 
 ---
-<p align="center">Designed &amp; developed by <b>Abid Islam</b> · v1.2.8 · December 2026</p>
+<p align="center">Designed &amp; developed by <b>Abid Islam</b> · v1.2.9 · December 2026</p>

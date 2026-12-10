@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: http://abid2929.github.io/sitemap.xml
+Sitemap: https://abid2929.github.io/OBICHOL-FASHION-HOUSE/sitemap.xml
