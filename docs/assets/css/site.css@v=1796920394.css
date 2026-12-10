@@ -3388,3 +3388,12 @@ html .ox-head .ox-more{grid-column:3;justify-self:end}
 .ox-qc-r span small{color:#fff!important;opacity:.85}
 }
 @media (max-width:380px){.ox-qc-r span b{font-size:12.5px!important}}
+/* v1.2.27 Android phones (360-412): both rows of "কার জন্য কিনবেন" fit above the bottom bar */
+@media (max-width:760px){
+ html .ox-hb-in{aspect-ratio:16/7!important}
+ html .ox-qc{padding-top:8px!important}
+ html .ox-qc .ox-head{margin-bottom:10px!important}
+ html .ox-qc .ox-head h2{font-size:19px!important;padding-bottom:8px!important}
+ html .ox-qc-r i{aspect-ratio:3/3.7!important}
+ html .ox-qc-r{gap:8px!important}
+}
