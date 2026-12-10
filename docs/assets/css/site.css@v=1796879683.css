@@ -3065,3 +3065,4 @@ html[data-lang] h1,html[data-lang] h2,html[data-lang] h3,html[data-lang] .ox-hea
  .ox-dx-rg{font-size:12px;padding:6px 10px}.ox-dx-go{width:34px;height:34px}
  .ox-dx-b b,html[data-lang] .ox-dx-b b{font-size:22px!important}.ox-dx-b small{font-size:12.5px}
 }
+.ox-dx-b small i{font-style:normal}@media(max-width:760px){.ox-dx-b small i{display:none}}
