@@ -3304,3 +3304,9 @@ html .ox-qc .ox-head>div{width:100%;text-align:center!important}
 html .ox-qc .ox-head h2{text-align:center!important}
 html .ox-qc .ox-head .ox-more{display:none!important}
 @media (max-width:760px){section.ox-sec:has(.ox-tabs){display:none!important}}
+/* v1.2.19 owner: phone menu department screen = one horizontal swipe row */
+.dsub-g{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dsub-g::-webkit-scrollbar{display:none}
+.dsub-g a{flex:0 0 42%;scroll-snap-align:start}
+@media (min-width:1001px){.dsub-g{margin:0 -26px;padding:0 26px 8px}}
+.dsub-g{scroll-padding-inline:18px}
