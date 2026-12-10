@@ -3310,3 +3310,19 @@ html .ox-qc .ox-head .ox-more{display:none!important}
 .dsub-g a{flex:0 0 42%;scroll-snap-align:start}
 @media (min-width:1001px){.dsub-g{margin:0 -26px;padding:0 26px 8px}}
 .dsub-g{scroll-padding-inline:18px}
+/* v1.2.20 phone: "নতুন এসেছে" = 2-column grid of 6 + button (PC keeps the row) */
+.ox-nw-more{display:none!important}
+@media (max-width:760px){
+ .ox-rail.ox-nwr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important;overflow:visible!important;margin:0!important;padding:0!important;scroll-snap-type:none!important;transform:none!important}
+ .ox-rail.ox-nwr>*{width:auto!important;min-width:0!important;flex:none!important;max-width:none!important}
+ .ox-rail.ox-nwr>*:nth-child(n+7){display:none!important}
+ .ox-nw-more{display:flex!important}
+}
+/* v1.2.20 owner drawing: phone menu department screen = wide landscape bars, one under another */
+.dsub-g{display:flex!important;flex-direction:column;gap:12px;overflow:visible!important;margin:0!important;padding:0!important;scroll-snap-type:none!important}
+.dsub-g a{flex:none!important;width:100%;position:relative;gap:0}
+.dsub-g i{aspect-ratio:auto!important;height:104px;border-radius:16px}
+.dsub-g a::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.08) 70%);pointer-events:none}
+.dsub-g b{position:absolute;left:18px;right:40%;top:50%;transform:translateY(-50%);z-index:1;color:#fff!important;font-size:16px!important;-webkit-line-clamp:2;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.dsub-g s{left:auto!important;right:10px}
+@media (max-width:760px){.ox-rail.ox-nwr{grid-auto-flow:row!important;grid-auto-columns:auto!important}}
