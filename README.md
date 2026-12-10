@@ -9,6 +9,19 @@
 
 > **View-only demo.** This repository holds a static preview of the storefront only. The real site, its admin panel and its code are not published here.
 
+## Logo
+
+<p align="center"><img src="logo/obichol-logo-obicholfashion.svg" alt="OBICHOL. Fashion House logo with obicholfashion.com" width="460"></p>
+
+Download the logo in every format from the [`logo/`](logo/) folder:
+
+| Version | PDF (print) | PNG (transparent, 3000 px) | SVG (vector) |
+|---|---|---|---|
+| Logo + obicholfashion.com | [PDF](logo/obichol-logo-obicholfashion.pdf) | [PNG](logo/obichol-logo-obicholfashion.png) | [SVG](logo/obichol-logo-obicholfashion.svg) |
+| Logo only | [PDF](logo/obichol-logo.pdf) | [PNG](logo/obichol-logo.png) | [SVG](logo/obichol-logo.svg) |
+| White text (dark backgrounds) + obicholfashion.com | [PDF](logo/obichol-logo-obicholfashion-white-text.pdf) | [PNG](logo/obichol-logo-obicholfashion-white-text.png) | [SVG](logo/obichol-logo-obicholfashion-white-text.svg) |
+| White text, logo only | [PDF](logo/obichol-logo-white-text.pdf) | [PNG](logo/obichol-logo-white-text.png) | [SVG](logo/obichol-logo-white-text.svg) |
+
 ## Highlights
 - Opens in **full Bangla**, with a one-tap English switch ([English demo](https://abid2929.github.io/OBICHOL-FASHION-HOUSE/en/))
 - Clean white design in one orange accent; Hind Siliguri Bangla type
