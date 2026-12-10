@@ -33,6 +33,8 @@
       try { if (window.fbq) fbq('track', fb, ids.length ? { content_ids: ids, content_type: 'product', value: value, currency: 'BDT', num_items: ids.length } : { value: value, currency: 'BDT' }, { eventID: eid }); } catch (e) {}
       try { if (T.ga && window.gtag) gtag('event', ga, { currency: 'BDT', value: value, items: items }); } catch (e) {}
     }
+    try { if (window.ttq) { var tm = { ViewContent: 'ViewContent', AddToCart: 'AddToCart', InitiateCheckout: 'InitiateCheckout', Purchase: 'CompletePayment', Search: 'Search' }[fb]; if (tm) ttq.track(tm, { contents: ids.map(function (i) { return { content_id: i, content_type: 'product' } }), value: value, currency: 'BDT' }, { event_id: eid }); } } catch (e) {}
+    try { if (fb === 'Purchase' && window.OFHGADS && window.gtag) gtag('event', 'conversion', { send_to: OFHGADS, value: value, currency: 'BDT', transaction_id: (extra && extra.transaction_id) || eid }); } catch (e) {}
     if (T.capi && fb !== 'Purchase') { try { var bd = JSON.stringify({ ev: fb, eid: eid, ids: ids, value: value, q: (extra && extra.search_term) || '' }); if (navigator.sendBeacon) navigator.sendBeacon(B + 'api/track', new Blob([bd], { type: 'application/json' })); else fetch(B + 'api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: bd, keepalive: true }); } catch (e) {} }
     return eid;
   }
@@ -565,7 +567,7 @@
         $('.cart-in').innerHTML = '<div class="done-box"><span class="tick"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 12 5 5 9-10"/></svg></span><h2>Thank you, ' + esc(body.name) + '!</h2><p>Demo order <b>' + code + '</b> placed. On the real website this order goes straight to the admin panel and the shop calls you to confirm.</p><a class="btn" href="' + B + 'admin/">See the demo admin panel</a><a class="btn ghost" href="' + B + 'shop/">Continue shopping</a></div>';
         scrollTo(0, 0); return;
       }
-      fetch(B + 'api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      (window.OFHRC && window.grecaptcha ? new Promise(function (r) { try { grecaptcha.ready(function () { grecaptcha.execute(OFHRC, { action: 'order' }).then(r, function () { r('') }) }) } catch (e) { r('') } }) : Promise.resolve('')).then(function (t) { body.rc = t; return fetch(B + 'api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) })
         .then(function (r) { return r.json(); })
         .then(function (r) {
           if (r.ok) { try { var ol = JSON.parse(localStorage.getItem('ll_orders') || '[]'); ol.unshift({ code: r.code, phone: phone, value: r.value || 0, t: Date.now() }); localStorage.setItem('ll_orders', JSON.stringify(ol.slice(0, 30))); } catch (x) {} trk('Purchase', 'purchase', body.items.map(function (it) { var p = (data && data.m && data.m[it.id]) || {}; return itm(it.id, p.name, p.price, it.qty, it.shade); }), r.value || 0, body.event_id, { transaction_id: r.code }); localStorage.removeItem('ll_cart'); setTimeout(function () { location.href = r.url; }, window.OFHT && (OFHT.own || window.google_tag_manager) ? 600 : 50); }
@@ -730,3 +732,5 @@ function go(){var ph=(co.elements.phone.value||'').replace(/[০-৯]/g,function
  var b=JSON.stringify({phone:ph,name:(co.elements.name&&co.elements.name.value||'').slice(0,80),items:c.slice(0,40)});
  if(navigator.sendBeacon)navigator.sendBeacon(B+'api/cart_draft',new Blob([b],{type:'application/json'}));else fetch(B+'api/cart_draft',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}
 co.addEventListener('input',function(e){if(e.target.name==='phone'||e.target.name==='name'){clearTimeout(t);t=setTimeout(go,1500)}});addEventListener('pagehide',go)})();
+
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ios-help]');if(!b)return;e.preventDefault();var h=document.getElementById('iphone-app');if(h){h.hidden=!h.hidden;if(!h.hidden)h.scrollIntoView({behavior:'smooth',block:'nearest'});}});
