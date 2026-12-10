@@ -3196,3 +3196,20 @@ html[data-lang] h1,html[data-lang] h2,html[data-lang] h3,html[data-lang] .ox-hea
 .pv-vth i:after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .shades.sizes button.so{opacity:.45;text-decoration:line-through;cursor:not-allowed}
 .shades.sizes button small{display:block;font-size:10.5px;line-height:1.1;font-weight:500;color:#c0261b;text-decoration:none}
+/* v1.2.10 home section headers: one clean style on phone + PC (title with accent bar, short line under it, same "see all" pill) */
+html .ox-head,html[data-lang] .ox-head{display:flex!important;align-items:center!important;justify-content:space-between;gap:14px;margin:0 0 18px!important;border:0!important}
+html .ox-head>div{display:block!important;min-width:0}
+html .ox-head h2,html[data-lang] .ox-head h2,html section.ox-sec .ox-head h2{position:relative;margin:0!important;padding:0 0 0 14px!important;font-size:clamp(21px,2.3vw,30px)!important;line-height:1.25!important;color:#1a1210!important;font-weight:700!important}
+html .ox-head h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:4px;background:linear-gradient(180deg,#ff8a3d,#f04e23)}
+html .ox-head h2::after{display:none!important}
+html .ox-head p.ox-sub,html[data-lang] .ox-head p.ox-sub{display:block!important;margin:5px 0 0 14px!important;font:500 14px/1.45 'BnDigits','Hind Siliguri','Jost',sans-serif!important;color:#7a6a60!important;letter-spacing:0!important}
+html .ox-head .ox-more,html[data-lang] .ox-head .ox-more{flex:none;display:inline-flex!important;align-items:center;gap:3px;padding:7px 12px 7px 14px;border-radius:999px;background:#fff1e8;border:1px solid #ffd9c4!important;color:#e0480f!important;font:600 13.5px/1 'BnDigits','Hind Siliguri','Jost',sans-serif!important;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+html .ox-head .ox-more svg{width:14px;height:14px}
+html .ox-head .ox-more:hover{background:#f2551f;color:#fff!important;border-color:#f2551f!important}
+@media (max-width:760px){
+ html .ox-head,html[data-lang] .ox-head{margin:0 0 12px!important;align-items:flex-start!important}
+ html .ox-head h2,html[data-lang] .ox-head h2,html section.ox-sec .ox-head h2{font-size:19px!important;padding-left:12px!important}
+ html .ox-head p.ox-sub,html[data-lang] .ox-head p.ox-sub{margin:3px 0 0 12px!important;font-size:12.5px!important}
+ html .ox-head .ox-more,html[data-lang] .ox-head .ox-more{margin-top:1px;padding:6px 10px 6px 12px;font-size:12.5px!important}
+ .ox-qc .ox-qc-h{display:flex!important}
+}
