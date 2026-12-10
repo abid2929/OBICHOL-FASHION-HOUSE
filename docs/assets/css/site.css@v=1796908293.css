@@ -3298,3 +3298,9 @@ html .ox-head .ox-more:hover{background:none!important;color:#b8360a!important;t
 @media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 /* v1.2.17 checkout: optional shop name */
 .co input[name=shop]{width:100%}
+/* v1.2.18 owner: phone "কার জন্য কিনবেন?" title centred, no "সব দেখুন"; "সবচেয়ে বেশি চলছে" hidden on phone (PC keeps it) */
+html .ox-qc .ox-head,html[data-lang] .ox-qc .ox-head{justify-content:center!important;text-align:center!important}
+html .ox-qc .ox-head>div{width:100%;text-align:center!important}
+html .ox-qc .ox-head h2{text-align:center!important}
+html .ox-qc .ox-head .ox-more{display:none!important}
+@media (max-width:760px){section.ox-sec:has(.ox-tabs){display:none!important}}
