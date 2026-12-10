@@ -3376,3 +3376,15 @@ html .ox-head h2,html[data-lang] .ox-head h2{text-align:center!important}
 html .ox-head h2::after,html[data-lang] .ox-head h2::after{left:50%!important;transform:translateX(-50%)!important}
 html .ox-head .ox-more{grid-column:3;justify-self:end}
 }
+/* v1.2.24 phone category cards: clean, no peach frame, no arrow, name never covered */
+@media (max-width:760px){
+.ox-qc{background:#fff!important}
+.ox-qc-r a{padding:0!important;background:none!important;border-radius:16px!important;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)!important;overflow:hidden}
+.ox-qc-r i{border-radius:16px!important}
+.ox-qc-r a::after{left:0!important;right:0!important;bottom:0!important;height:55%!important;border-radius:0 0 16px 16px!important;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72))!important}
+.ox-qc-r em{display:none!important}
+.ox-qc-r span{left:6px!important;right:6px!important;bottom:10px!important;text-align:center!important;align-items:center}
+.ox-qc-r span b{font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ox-qc-r span small{color:#fff!important;opacity:.85}
+}
+@media (max-width:380px){.ox-qc-r span b{font-size:12.5px!important}}
