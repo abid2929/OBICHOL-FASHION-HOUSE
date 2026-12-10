@@ -3066,3 +3066,8 @@ html[data-lang] h1,html[data-lang] h2,html[data-lang] h3,html[data-lang] .ox-hea
  .ox-dx-b b,html[data-lang] .ox-dx-b b{font-size:22px!important}.ox-dx-b small{font-size:12.5px}
 }
 .ox-dx-b small i{font-style:normal}@media(max-width:760px){.ox-dx-b small i{display:none}}
+/* no lift on touch screens (lift got clipped inside swipe rows); room above cards on PC */
+@media(hover:none){.ox-dx-c:hover,.ox-dx-c:active{transform:none!important;box-shadow:0 18px 36px -24px rgba(40,20,8,.55)}.ox-dx-c:hover img{transform:none}.ox-dx-c:hover .ox-dx-go{transform:none}}
+.ox-dx{padding-top:10px!important}
+.ox-dx-c:active{transform:scale(.98)}
+@media(hover:none){.cat:hover,.spot-c:hover,.pbn-p a:hover,.ox-coll:hover,.ox-dept:hover,.nk-strip a.ct:hover img,.nk-sub a:hover img{transform:none!important}}
