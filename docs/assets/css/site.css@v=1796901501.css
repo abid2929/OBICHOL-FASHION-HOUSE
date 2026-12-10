@@ -3213,3 +3213,33 @@ html .ox-head .ox-more:hover{background:#f2551f;color:#fff!important;border-colo
  html .ox-head .ox-more,html[data-lang] .ox-head .ox-more{margin-top:1px;padding:6px 10px 6px 12px;font-size:12.5px!important}
  .ox-qc .ox-qc-h{display:flex!important}
 }
+/* v1.2.14 owner: calmer home (no sub-lines, no accent bars, plain "see all", more air) + BIG tall department cards on phone */
+html .ox-head p.ox-sub,html[data-lang] .ox-head p.ox-sub{display:none!important}
+html .ox-head h2::before{display:none!important}
+html .ox-head h2,html[data-lang] .ox-head h2,html section.ox-sec .ox-head h2{padding-left:0!important}
+html .ox-head .ox-more,html[data-lang] .ox-head .ox-more{background:none!important;border:0!important;padding:4px 0!important;color:#e0480f!important;font-weight:600}
+html .ox-head .ox-more:hover{background:none!important;color:#b8360a!important;text-decoration:underline}
+.ox-hb-k{display:none!important}
+.ox-tabs button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:6px 2px!important;margin-right:14px;color:#7a6a60!important;border-bottom:2px solid transparent!important}
+.ox-tabs button.on{background:none!important;color:#1a1210!important;border-bottom-color:#f2551f!important;font-weight:700}
+.card .badge.ws{display:none!important}
+@media (max-width:760px){
+ html .ox-head,html[data-lang] .ox-head{align-items:center!important;margin:0 0 14px!important}
+ html .ox-head h2,html[data-lang] .ox-head h2,html section.ox-sec .ox-head h2{padding-left:0!important;font-size:19px!important}
+ html .ox-head .ox-more,html[data-lang] .ox-head .ox-more{font-size:13px!important}
+ section.ox-sec{padding-top:34px!important}
+ .ox-qc{padding-top:22px!important;padding-bottom:10px!important}
+ .ox-qc-r{display:flex;justify-content:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .ox-qc-r::-webkit-scrollbar{display:none}
+ .ox-qc-r a{position:relative;flex:0 0 calc((100% - 20px)/3 - 8px);width:auto;scroll-snap-align:start;gap:0}
+ .ox-qc-r i{width:100%;height:auto;aspect-ratio:3/4.4;border-radius:16px;box-shadow:0 10px 22px -14px rgba(60,25,5,.6)}
+ .ox-qc-r a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;border-radius:0 0 16px 16px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62));pointer-events:none}
+ .ox-qc-r span{position:absolute;left:0;right:0;bottom:10px;z-index:1;color:#fff;font:700 14px/1.15 'Outfit','Jost',sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+}
+/* v1.2.14b owner: department cards in 2 rows of 3 (6 cards, 6th = New Arrivals), no swipe */
+@media (max-width:760px){
+ .ox-qc-r{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible;margin:0;padding:0}
+ .ox-qc-r a{flex:none;width:auto}
+ .ox-qc-new span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff8a3d;margin:0 5px 1px 0;vertical-align:middle}
+}
+@media (max-width:380px){.ox-qc-r span{font-size:12.5px!important}}
