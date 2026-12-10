@@ -3368,3 +3368,11 @@ html .ox-head .ox-more,html[data-lang] .ox-head .ox-more{background:#fff1e8!impo
 html .ox-head .ox-more:hover{background:#f2551f!important;color:#fff!important;text-decoration:none}
 @media (max-width:760px){html .ox-head h2,html[data-lang] .ox-head h2,html section.ox-sec .ox-head h2{font-size:21px!important;padding-bottom:10px!important}html .ox-head h2::after{width:36px;height:3.5px}html .ox-head .ox-more,html[data-lang] .ox-head .ox-more{font-size:12.5px!important;padding:6px 10px 6px 12px!important}}
 @media (min-width:761px){html .ox-head h2,html[data-lang] .ox-head h2,html section.ox-sec .ox-head h2{font-size:clamp(24px,2.2vw,32px)!important}}
+/* v1.2.23 PC: section titles centred, see-all stays right */
+@media (min-width:761px){
+html .ox-head,html[data-lang] .ox-head{display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:end!important}
+html .ox-head>div{grid-column:2;text-align:center!important}
+html .ox-head h2,html[data-lang] .ox-head h2{text-align:center!important}
+html .ox-head h2::after,html[data-lang] .ox-head h2::after{left:50%!important;transform:translateX(-50%)!important}
+html .ox-head .ox-more{grid-column:3;justify-self:end}
+}
