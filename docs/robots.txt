@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-
-Sitemap: https://abid2929.github.io/OBICHOL-FASHION-HOUSE/sitemap.xml
